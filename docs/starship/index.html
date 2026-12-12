@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07131b">
+<title>Quiet Voyager · FocusBridge21</title>
+<link rel="icon" type="image/svg+xml" href="../icon.svg">
+<link rel="stylesheet" href="voyager.css">
+</head>
+<body>
+<main>
+  <nav aria-label="FocusBridge21"><a href="../index.html">← Quiet Deck</a><span>FOCUSBRIDGE21 / ΦSTARSHIP</span></nav>
+  <header>
+    <p class="eyebrow">ORIGINAL PROCEDURAL AMBIENCE</p>
+    <h1>Quiet <em>Voyager</em></h1>
+    <p class="intro">Pick a room. Set a course. Let the ship hum in the background.</p>
+  </header>
+  <div class="grid">
+    <section class="panel" aria-labelledby="room-heading">
+      <h2 id="room-heading">Ship locations</h2>
+      <div id="rooms" class="rooms" role="group" aria-label="Room presets"></div>
+      <p id="room-detail" class="description"></p>
+    </section>
+    <section class="panel" aria-labelledby="timer-heading">
+      <h2 id="timer-heading">Voyage timer</h2>
+      <p id="stage" class="stage">Docked</p>
+      <progress id="progress" value="0" max="100" aria-label="Voyage progress"></progress>
+      <output id="time" for="duration">25:00</output>
+      <label class="row" for="duration">Duration <select id="duration" aria-label="Duration"></select></label>
+      <label class="range" for="master"><span>Output level <output id="master-value">30%</output></span><input id="master" type="range" min="0" max="100" value="30"></label>
+      <div class="actions"><button id="start" class="primary" type="button">Start voyage</button><button id="stop" type="button" disabled>Return now</button></div>
+      <p id="status" role="status">Sound is off until you start.</p>
+    </section>
+    <section class="panel mixer" aria-labelledby="mixer-heading">
+      <div class="mixer-head"><div><h2 id="mixer-heading">Acoustic mixer</h2><p class="description">Change rooms and layers live. Set chirps and activity to zero for fewer interruptions.</p></div><div class="actions"><button id="restore" type="button">Room defaults</button><button id="save" type="button">Save room mix</button></div></div>
+      <div id="levels" class="levels"></div>
+      <label class="opt"><input type="checkbox" id="binaural"> Optional stereo tone pair <small>Off by default; headphones only if you want to hear the channel difference.</small></label>
+      <p id="storage" role="status"></p>
+    </section>
+  </div>
+  <footer>Original synthesis, no franchise samples or artwork. Start with your device volume low. No measured hearing level, treatment claim, or automatic playback. Mixes stay in this browser.</footer>
+  <noscript>Quiet Voyager needs JavaScript and Web Audio.</noscript>
+</main>
+<script type="module" src="voyager.mjs"></script>
+</body>
+</html>

@@ -6,6 +6,14 @@ FocusBridge21 is a local-first practice app for developing meditative capacities
 
 It is inspired by the broad idea of focus-level training, but it is independent of proprietary Monroe Institute / Hemi-Sync content and signals.
 
+## ΦStarship: Quiet Voyager
+
+Board **Quiet Voyager** from either Quiet Deck entrypoint, or open [the mixer directly](docs/starship/index.html). Choose Command Bridge, Main Engineering, Crew Quarters, or Observation Deck. The six sliders adjust reactor, ventilation, chirps, hull, harmonics, and distant activity while playing. Save one custom mix per room on this browser, or recall the factory settings.
+
+A 5–60 minute voyage moves from departure through cruise and arrival, then stops without an alarm. **Return now** fades and closes the session. Playback requires Start, and the optional stereo tone pair is off by default. Nothing restarts itself. This is a separate audio room, not an overlay on the existing meditations.
+
+All sound is original real-time synthesis, not franchise audio, recordings, or downloaded loops. No microphone, account, narration, or new dependency. It works offline once the root-hosted PWA caches the page and audio modules; it requires AudioWorklet plus HTTPS or localhost. Mobile background playback is browser-dependent. The digital signal limit is not a measured headphone level. [Technical notes and verification](docs/QUIET_VOYAGER.md).
+
 ## F04: Multi-Participant Cohort Study
 
 FocusBridge21 now has a proposed **F04 research cohort layer**: a public, SHA-256-sealed study plan fixes a participant limit (2–24), enrollment deadline, shared future Quicknet rounds and predeclared analysis. Participants seal 80 predictions in private F03-compatible files and post linked public registration lines on one study issue. A read-only roster includes duplicate, late and overflow attempts. Independent CLI audit verifies every enrolled campaign against its public GitHub witness and the F03 pinned-key BLS verifier; **incomplete cohorts have no pooled p-value**.

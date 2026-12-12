@@ -1,6 +1,10 @@
 /* FocusBridge21 Quiet Deck v1.3: optional, local-first front door. */
 (() => {
   "use strict";
+  const starshipHref = (() => {
+    try { return new URL("starship/index.html", document.currentScript.src).href; }
+    catch { return ""; }
+  })();
   const LEDGER_KEY = "focusbridge21-ledger-v1";
   const PREVIEW_SECONDS = 15;
   const PREVIEW_LAYERS = Object.freeze([
@@ -1278,6 +1282,10 @@
         '<span class="q-choice-icon" aria-hidden="true">⑫</span><span class="q-choice-kicker">TWELVE LEVELS · SELF-PACED</span>',
         '<strong>Human Code 12</strong><span>A practical atlas for attention, imagination, relationships, and contribution. Journal privately and explore at your own pace.</span>',
         '<span class="q-choice-link">Explore the 12 levels →</span></button>',
+        starshipHref ? '<a class="q-choice q-voyager-link" href="' + safeText(starshipHref) + '">' +
+          '<span class="q-choice-icon" aria-hidden="true">✦</span><span class="q-choice-kicker">ΦSTARSHIP · ORIGINAL AMBIENCE</span>' +
+          '<strong>Quiet Voyager</strong><span>Four ship locations, a six-layer mixer, and a voyage timer. No recordings.</span>' +
+          '<span class="q-choice-link">Board the ship →</span></a>' : '',
         '<button type="button" data-action="focus" class="q-choice">',
         '<span class="q-choice-icon" aria-hidden="true">◎</span><span class="q-choice-kicker">STEADY ATTENTION</span>',
         '<strong>Deep Focus</strong><span>A stable, unobtrusive sound field for work or study.</span>',

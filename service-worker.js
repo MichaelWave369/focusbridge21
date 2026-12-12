@@ -1,10 +1,16 @@
-const CACHE_NAME = "focusbridge21-v3-7-human-code12-gateway-v1-f02-f03-f04";
+const CACHE_NAME = "focusbridge21-v3-7-human-code12-gateway-v1-f02-f03-f04-quiet-voyager-v1";
 const APP_SHELL = [
   "./",
   "./index.html",
   "./404.html",
   "./manifest.webmanifest",
   "./docs/index.html",
+  "./docs/starship/",
+  "./docs/starship/index.html",
+  "./docs/starship/voyager.css",
+  "./docs/starship/voyager.mjs",
+  "./docs/starship/engine.mjs",
+  "./docs/starship/worklet.mjs",
   "./docs/styles.css",
   "./docs/upgrade.css",
   "./docs/pwa-coach.css",

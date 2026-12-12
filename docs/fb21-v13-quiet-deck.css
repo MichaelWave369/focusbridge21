@@ -748,3 +748,5 @@ body.fb21-quiet-mode #fb21-quiet-root { display: block !important; min-height: 1
   margin: .3rem 0;
   color: #c1d6de;
 }
+
+#fb21-quiet-root .q-voyager-link{text-decoration:none}

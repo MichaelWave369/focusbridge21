@@ -131,3 +131,28 @@ byId("save").addEventListener("click",()=>{
 });
 window.addEventListener("pagehide",()=>{stop("Sound is off.",false,false);close(retiring);retiring=null;});
 showRoom();showTime("Docked");controlState();
+
+async function offlineStatus(){
+  const hint=byId("offline-status");
+  if(!("serviceWorker" in navigator)||!window.isSecureContext){
+    hint.textContent="Offline reopening is unavailable in this browser.";return;
+  }
+  const address=new URL("./offline.js",import.meta.url);
+  const setReady=()=>{
+    if(navigator.serviceWorker.controller?.scriptURL===address.href){
+      hint.textContent="Ready to reopen offline on this browser.";
+      navigator.serviceWorker.removeEventListener("controllerchange",setReady);
+    }
+  };
+  navigator.serviceWorker.addEventListener("controllerchange",setReady);setReady();
+  try{
+    const reg=await navigator.serviceWorker.register(address,{scope:"./"});
+    const worker=reg.installing??reg.waiting;
+    if(worker)worker.addEventListener("statechange",()=>{
+      if(worker.state==="redundant"&&navigator.serviceWorker.controller?.scriptURL!==address.href)
+        hint.textContent="Offline files could not be saved. Reopen the room online to retry.";
+    });
+    setReady();
+  }catch{if(navigator.serviceWorker.controller?.scriptURL!==address.href)hint.textContent="Offline files could not be saved. Reopen the room online to retry.";}
+}
+void offlineStatus();

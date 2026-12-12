@@ -1,4 +1,4 @@
-const CACHE_NAME = "focusbridge21-v3-7-human-code12-gateway-v1-f02-f03-f04-quiet-voyager-v1";
+const CACHE_NAME = "focusbridge21-v3-7-human-code12-gateway-v1-f02-f03-f04-quiet-voyager-v1-room-acoustics";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -11,6 +11,8 @@ const APP_SHELL = [
   "./docs/starship/voyager.mjs",
   "./docs/starship/engine.mjs",
   "./docs/starship/worklet.mjs",
+  "./docs/starship/scenes.mjs",
+  "./docs/starship/offline.js",
   "./docs/styles.css",
   "./docs/upgrade.css",
   "./docs/pwa-coach.css",
@@ -84,7 +86,7 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("focusbridge21-v") && key !== CACHE_NAME).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });

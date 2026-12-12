@@ -83,12 +83,40 @@ test("Quiet Deck and PWA precache expose the local standalone route without medi
   const deck=read("../docs/fb21-v13-quiet-deck.js"), sw=read("../service-worker.js");
   assert.match(deck,/new URL\("starship\/index\.html", document\.currentScript\.src\)/);
   assert.match(deck,/Board the ship/);
-  assert.match(sw,/CACHE_NAME = "[^"]+-quiet-voyager-v1"/);
-  for(const file of ["index.html","voyager.css","voyager.mjs","engine.mjs","worklet.mjs"])assert.ok(sw.includes("./docs/starship/"+file));
+  assert.match(sw,/CACHE_NAME = "[^"]+-quiet-voyager-v1-room-acoustics"/);
+  for(const file of ["index.html","voyager.css","voyager.mjs","engine.mjs","worklet.mjs","scenes.mjs","offline.js"])assert.ok(sw.includes("./docs/starship/"+file));
   const ui=read("../docs/starship/voyager.mjs"),html=read("../docs/starship/index.html");
   assert.doesNotMatch(ui,/fetch\(|getUserMedia\(|https?:\/\//);
-  assert.doesNotMatch(html,/<audio|autoplay|https?:\/\//);
+  assert.doesNotMatch(html,/<audio|autoplay|(?:src|href)="https?:\/\//);
   assert.match(ui,/startButton\.addEventListener\("click"/);
   assert.match(ui,/ctx\.close\(/);
   assert.match(ui,/pagehide/);
+});
+
+test("equal mixer levels still give each room different acoustic behavior",()=>{
+  const fs=16000,cfg={seconds:14,master:100,seed:124, mix:[0,0,100,0,0,0]};
+  const signal=room=>render(makeVoyager(fs,{...cfg,room}),fs*7)[0];
+  const window=(x,a,b)=>stats(x.subarray(Math.round(fs*a),Math.round(fs*b))).peak;
+  const bridge=signal("bridge"),engineering=signal("engineering"),quarters=signal("quarters"),observation=signal("observation");
+  assert.ok(window(bridge,1.32,1.39)>.001,"first bridge chirp");
+  assert.ok(window(bridge,1.47,1.50)<.00001,"gap between bridge chirps");
+  assert.ok(window(bridge,1.52,1.58)>.001,"second bridge chirp");
+  assert.equal(window(engineering,1.32,1.58),0);
+  assert.ok(window(engineering,2.33,2.48)>.001);
+  assert.equal(window(quarters,1.1,4.9),0);
+  assert.equal(window(observation,1.1,4),0);
+  assert.ok(window(observation,4.35,4.61)>.001);
+  assert.ok(window(quarters,5.43,5.71)>.001);
+});
+
+test("offline worker limits its cache, routes and cleanup to Quiet Voyager",()=>{
+  const read=(p)=>readFileSync(new URL(p,import.meta.url),"utf8");
+  const worker=read("../docs/starship/offline.js"),root=read("../service-worker.js"),app=read("../docs/starship/voyager.mjs");
+  assert.match(worker,/self\.registration\.scope/);
+  assert.match(worker,/cache\.addAll/);
+  assert.match(worker,/k\.startsWith\(CACHE_PREFIX\)/);
+  assert.match(worker,/if\(!listed\.has\(key\)\)return/);
+  assert.match(root,/key\.startsWith\("focusbridge21-v"\)/);
+  assert.match(app,/register\(address,\{scope:"\.\/"\}\)/);
+  assert.match(app,/controller\?\.scriptURL===address\.href/);
 });

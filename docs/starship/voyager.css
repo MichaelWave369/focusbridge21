@@ -8,3 +8,5 @@ button,select{font:inherit;color:var(--text);background:#172a33;border:1px solid
 .actions{display:flex;gap:.55rem;flex-wrap:wrap}.mixer{grid-column:1/-1}.mixer-head h2{margin-bottom:0}.levels .range{border-bottom:1px solid var(--line);padding:.15rem 0}.opt small{display:block;margin-top:.25rem}footer{margin:1.25rem 0}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.mixer{grid-column:auto}}
 @media(max-width:365px){.rooms,.levels{grid-template-columns:1fr}}
+
+#offline-status{font-size:.78rem;color:var(--mint);margin:.65rem 0 0}

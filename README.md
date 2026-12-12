@@ -12,7 +12,7 @@ Board **Quiet Voyager** from either Quiet Deck entrypoint, or open [the mixer di
 
 A 5–60 minute voyage moves from departure through cruise and arrival, then stops without an alarm. **Return now** fades and closes the session. Playback requires Start, and the optional stereo tone pair is off by default. Nothing restarts itself. This is a separate audio room, not an overlay on the existing meditations.
 
-All sound is original real-time synthesis, not franchise audio, recordings, or downloaded loops. No microphone, account, narration, or new dependency. It works offline once the root-hosted PWA caches the page and audio modules; it requires AudioWorklet plus HTTPS or localhost. Mobile background playback is browser-dependent. The digital signal limit is not a measured headphone level. [Technical notes and verification](docs/QUIET_VOYAGER.md).
+All sound is original real-time synthesis, not franchise audio, recordings, or downloaded loops. No microphone, account, narration, or new dependency. Each room has its own sound behavior, event timing and stereo reflections. Open Quiet Voyager once online and wait for **Ready to reopen offline** before disconnecting; this room has its own cache under either Pages source. It requires AudioWorklet plus HTTPS or localhost. Mobile background playback is browser-dependent. The digital signal limit is not a measured headphone level. [Technical notes and verification](docs/QUIET_VOYAGER.md).
 
 ## F04: Multi-Participant Cohort Study
 
